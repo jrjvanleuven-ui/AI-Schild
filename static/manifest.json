@@ -1,0 +1,11 @@
+{
+  "name": "AI-Schild Mobiel — Privé & Zakelijk",
+  "short_name": "AI-Schild",
+  "description": "Mobiele bescherming tegen AI-aanvallen, push-bombing, phishing, crypto seed-lekken en verdachte klembord-wijzigingen.",
+  "start_url": "/mobile",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "nl-NL",
+  "icons": []
+}

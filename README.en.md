@@ -75,7 +75,7 @@ Built automatically via GitHub Actions (`.github/workflows/release-v1.yml`) afte
 
 | Platform | GitHub Release Asset | Quickstart Script |
 | :--- | :--- | :--- |
-| **macOS** | `AI-Schild-macOS.zip` | `scripts/start_mac.command` |
+| **macOS** | `AI-Schild-macOS.dmg` / `AI-Schild-macOS.zip` | `scripts/start_mac.command` |
 | **Windows (x64)** | `AI-Schild-Windows-x64.zip` | `scripts/start_windows.bat` |
 | **Linux (x86_64)** | `AI-Schild-Linux-x86_64.tar.gz` | `scripts/start_linux.sh` |
 | **Web / Docker / Mobile PWA** | `AI-Schild-Web-Docker.zip` | `docker build -t ai-schild .` |

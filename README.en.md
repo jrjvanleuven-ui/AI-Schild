@@ -12,7 +12,7 @@ Open-source defensive **AI firewall & silent deception** proxy to protect busine
 
 ## Trailer
 
-![AI-Schild v1.0.0 Trailer](docs/assets/ai-schild-trailer.gif)
+![AI-Schild v1.0.0 Trailer (EN)](docs/assets/ai-schild-trailer-en.gif)
 
 ## Screenshots
 

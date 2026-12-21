@@ -12,7 +12,7 @@ Proxy defensivo de código abierto (**firewall IA y engaño silencioso**) para p
 
 ## Tráiler
 
-![AI-Schild v1.0.0 Trailer](docs/assets/ai-schild-trailer.gif)
+![AI-Schild v1.0.0 Trailer (ES)](docs/assets/ai-schild-trailer-es.gif)
 
 ## Capturas de pantalla
 

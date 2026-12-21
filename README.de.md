@@ -12,13 +12,13 @@ Open-Source defensiver **KI-Firewall- & Täuschungs-Proxy (*Deception*)** zum Sc
 
 ## Trailer
 
-![AI-Schild v1.0.0 Trailer](docs/assets/ai-schild-trailer.gif)
+![AI-Schild v1.0.0 Trailer (DE)](docs/assets/ai-schild-trailer-de.gif)
 
 ## Screenshots
 
-| Live-Dashboard (Angriffswelle & Tür gesperrt) | Computer-Use Agent Guard (Skydive / Freefall) | Mobile App (Privat / Krypto & Geschäftlich) |
+| Live-Dashboard (Deutsch) | Computer-Use Agent Guard (Skydive / Freefall) | Mobile App (Privat / Krypto & Geschäftlich) |
 | :---: | :---: | :---: |
-| ![Dashboard](docs/assets/screenshot-dashboard.png) | ![Agent Guard](docs/assets/screenshot-agent-guard.png) | <img src="docs/assets/screenshot-mobile.png" width="220" alt="Mobile PWA" /> |
+| ![Dashboard DE](docs/assets/screenshot-dashboard-de.png) | ![Agent Guard](docs/assets/screenshot-agent-guard.png) | <img src="docs/assets/screenshot-mobile.png" width="220" alt="Mobile PWA" /> |
 
 ---
 

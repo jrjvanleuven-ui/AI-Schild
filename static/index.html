@@ -83,48 +83,54 @@
       <div>
         <div class="row">
           <span id="status-dot" class="dot"></span>
-          <h1 style="margin:0; font-size:19px;">AI-Schild — Live Server</h1>
+          <h1 style="margin:0; font-size:19px;" data-i18n="title">AI-Schild — Live Server</h1>
           <span id="status-badge" class="badge ok-txt">GROEN — Bescherming actief</span>
         </div>
-        <div class="muted" style="margin-top:4px;">
+        <div class="muted" style="margin-top:4px;" data-i18n="subtitle">
           Hybride verdediging: Internet/Edge, Interne AI-Gateway, Menskant Crypto, USB/Hardware, Deursysteem &amp; Cloud-koppelingen.
         </div>
       </div>
       <div class="row">
-        <input id="admin-token" type="password" placeholder="Admin-token (optioneel)" style="width:185px; font-size:12px;" />
-        <button class="danger" onclick="adminKillSwitch()">Noodrem</button>
-        <button class="primary" onclick="refreshStatus()">Vernieuwen</button>
+        <select id="lang-select" onchange="setLang(this.value)" aria-label="Language" style="width:auto; font-size:12px;">
+          <option value="nl">🇳🇱 NL</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="de">🇩🇪 DE</option>
+        </select>
+        <input id="admin-token" type="password" placeholder="Admin-token (optioneel)" data-i18n-ph="admin_ph" style="width:185px; font-size:12px;" />
+        <button class="danger" onclick="adminKillSwitch()" data-i18n="btn_kill">Noodrem</button>
+        <button class="primary" onclick="refreshStatus()" data-i18n="btn_refresh">Vernieuwen</button>
       </div>
     </div>
 
     <div id="lock-banner" class="banner row between">
-      <div><strong class="err-txt">DEUR OP SLOT (HTTP 403):</strong> <span id="lock-banner-text"></span></div>
-      <button onclick="adminUnlock()">Ontgrendel (Admin)</button>
+      <div><strong class="err-txt" data-i18n="lock_title">DEUR OP SLOT (HTTP 403):</strong> <span id="lock-banner-text"></span></div>
+      <button onclick="adminUnlock()" data-i18n="btn_unlock">Ontgrendel (Admin)</button>
     </div>
 
     <div class="row tabs">
-      <button class="active" data-tab="overzicht" onclick="openTab('overzicht')">Overzicht</button>
-      <button data-tab="buiten" onclick="openTab('buiten')">Push &amp; Valkuilen</button>
-      <button data-tab="mens" onclick="openTab('mens')">Menskant Crypto</button>
-      <button data-tab="intern" onclick="openTab('intern')">AI-Gateway &amp; Intel</button>
-      <button data-tab="fysiek" onclick="openTab('fysiek')">USB, Deur &amp; Cloud</button>
+      <button class="active" data-tab="overzicht" onclick="openTab('overzicht')" data-i18n="tab_overview">Overzicht</button>
+      <button data-tab="buiten" onclick="openTab('buiten')" data-i18n="tab_inbound">Push &amp; Valkuilen</button>
+      <button data-tab="mens" onclick="openTab('mens')" data-i18n="tab_human">Menskant Crypto</button>
+      <button data-tab="intern" onclick="openTab('intern')" data-i18n="tab_ai">AI-Gateway &amp; Intel</button>
+      <button data-tab="fysiek" onclick="openTab('fysiek')" data-i18n="tab_phys">USB, Deur &amp; Cloud</button>
     </div>
 
     <!-- Overzicht -->
     <section id="tab-overzicht" class="tab-panel" style="display:flex; flex-direction:column; gap:14px;">
       <div class="grid-4">
-        <div class="card"><div class="muted">Push-aanvallen gestopt</div><div id="kpi-push" class="kpi">0</div></div>
-        <div class="card"><div class="muted">Bots in Tarpit</div><div id="kpi-tarpit" class="kpi">0</div></div>
-        <div class="card"><div class="muted">Canary-valkuilen</div><div id="kpi-canary" class="kpi">0</div></div>
-        <div class="card"><div class="muted">DLP / Injecties</div><div id="kpi-dlp" class="kpi">0</div></div>
+        <div class="card"><div class="muted" data-i18n="kpi_push">Push-aanvallen gestopt</div><div id="kpi-push" class="kpi">0</div></div>
+        <div class="card"><div class="muted" data-i18n="kpi_tarpit">Bots in Tarpit</div><div id="kpi-tarpit" class="kpi">0</div></div>
+        <div class="card"><div class="muted" data-i18n="kpi_canary">Canary-valkuilen</div><div id="kpi-canary" class="kpi">0</div></div>
+        <div class="card"><div class="muted" data-i18n="kpi_dlp">DLP / Injecties</div><div id="kpi-dlp" class="kpi">0</div></div>
       </div>
       <div class="card">
         <div class="row between" style="margin-bottom:8px;">
-          <strong>Live Audit Log (AVG metadata)</strong>
-          <span class="muted">Geen plaintext wachtwoorden of biometrie</span>
+          <strong data-i18n="audit_title">Live Audit Log (AVG metadata)</strong>
+          <span class="muted" data-i18n="audit_sub">Geen plaintext wachtwoorden of biometrie</span>
         </div>
         <table>
-          <thead><tr><th>Tijd</th><th>Laag</th><th>Gebeurtenis</th></tr></thead>
+          <thead><tr><th data-i18n="th_time">Tijd</th><th data-i18n="th_layer">Laag</th><th data-i18n="th_event">Gebeurtenis</th></tr></thead>
           <tbody id="audit-body"></tbody>
         </table>
       </div>
@@ -133,61 +139,61 @@
     <!-- Push & Valkuilen -->
     <section id="tab-buiten" class="tab-panel hidden grid-2">
       <div class="card" style="display:flex; flex-direction:column; gap:10px;">
-        <strong>Anti-Push-Aanval Test (echte API)</strong>
+        <strong data-i18n="push_title">Anti-Push-Aanval Test (echte API)</strong>
         <div class="row">
           <button onclick="simPush(1)">1x Push</button>
-          <button class="danger" onclick="simPush(4)">Burst (4x Push-bombing)</button>
+          <button class="danger" onclick="simPush(4)" data-i18n="btn_burst">Burst (4x Push-bombing)</button>
         </div>
-        <pre id="push-out">Nog geen push-aanval getest.</pre>
+        <pre id="push-out" data-i18n="push_idle">Nog geen push-aanval getest.</pre>
       </div>
       <div class="card" style="display:flex; flex-direction:column; gap:10px;">
-        <strong>Tarpit &amp; Canary Valkuil Test (echte API)</strong>
+        <strong data-i18n="trap_title">Tarpit &amp; Canary Valkuil Test (echte API)</strong>
         <div class="row">
-          <button class="warn" onclick="simTarpit()">AI-Scraper → Tarpit</button>
-          <button class="danger" onclick="simCanary()">Canary API-key aanraken</button>
+          <button class="warn" onclick="simTarpit()" data-i18n="btn_tarpit">AI-Scraper → Tarpit</button>
+          <button class="danger" onclick="simCanary()" data-i18n="btn_canary">Canary API-key aanraken</button>
         </div>
-        <pre id="trap-out">Nog geen valkuil getest.</pre>
+        <pre id="trap-out" data-i18n="trap_idle">Nog geen valkuil getest.</pre>
       </div>
     </section>
 
     <!-- Menskant Crypto -->
     <section id="tab-mens" class="tab-panel hidden card" style="display:flex; flex-direction:column; gap:10px;">
-      <strong>Client-side Toetsaanslag-Encryptie (Web Crypto API · AES-256-GCM)</strong>
-      <div class="muted">Wat je hier typt wordt lokaal in de browser versleuteld voordat het naar buiten zou gaan.</div>
-      <input id="secret-in" type="text" placeholder="Typ een wachtwoord of bericht..." oninput="encryptLive()" autocomplete="off" />
-      <pre id="cipher-out" class="mono">Wacht op invoer…</pre>
+      <strong data-i18n="crypto_title">Client-side Toetsaanslag-Encryptie (Web Crypto API · AES-256-GCM)</strong>
+      <div class="muted" data-i18n="crypto_sub">Wat je hier typt wordt lokaal in de browser versleuteld voordat het naar buiten zou gaan.</div>
+      <input id="secret-in" type="text" placeholder="Typ een wachtwoord of bericht..." data-i18n-ph="crypto_ph" oninput="encryptLive()" autocomplete="off" />
+      <pre id="cipher-out" class="mono" data-i18n="wait_input">Wacht op invoer…</pre>
     </section>
 
     <!-- AI-Gateway & Intel -->
     <section id="tab-intern" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:14px;">
       <div class="card" style="display:flex; flex-direction:column; gap:10px;">
-        <strong>Interne AI-Gateway (DLP + Prompt Injection + Seed Phrase)</strong>
+        <strong data-i18n="gw_title">Interne AI-Gateway (DLP + Prompt Injection + Seed Phrase)</strong>
         <div class="row">
           <button onclick="fillPrompt('dlp')">BSN + IBAN + API-key</button>
           <button onclick="fillPrompt('seed')">Bitcoin Seed Phrase</button>
           <button class="danger" onclick="fillPrompt('inj')">Prompt Injection</button>
         </div>
-        <textarea id="prompt-in" rows="3" placeholder="Test een prompt via de backend..."></textarea>
+        <textarea id="prompt-in" rows="3" placeholder="Test een prompt via de backend..." data-i18n-ph="gw_ph"></textarea>
         <div class="row">
-          <button class="primary" onclick="scanPrompt()">Scan via /api/ai/scan</button>
+          <button class="primary" onclick="scanPrompt()" data-i18n="btn_scan">Scan via /api/ai/scan</button>
         </div>
-        <pre id="scan-out">Wacht op scan…</pre>
+        <pre id="scan-out" data-i18n="wait_scan">Wacht op scan…</pre>
       </div>
       <div class="card" style="display:flex; flex-direction:column; gap:10px;">
         <strong>Computer-Use Agent Guard (Skydive / Freefall)</strong>
-        <div class="muted">Beschermt tegen scherm-kijkende en klikkende AI-agents: verbergt gevoelige vensters, vraagt menselijke OK bij risicovolle acties en stopt gekaapte scherm-injecties.</div>
+        <div class="muted" data-i18n="agent_sub">Beschermt tegen scherm-kijkende en klikkende AI-agents: verbergt gevoelige vensters, vraagt menselijke OK bij risicovolle acties en stopt gekaapte scherm-injecties.</div>
         <div class="row">
-          <button class="warn" onclick="simAgentGuard('window')">Skydive → 1Password venster</button>
-          <button class="warn" onclick="simAgentGuard('payment')">Freefall → Betaling (zonder OK)</button>
-          <button class="danger" onclick="simAgentGuard('hijack')">Scherm Prompt-Injection</button>
-          <button onclick="simAgentGuard('ok')">Normale actie (Calendar)</button>
+          <button class="warn" onclick="simAgentGuard('window')" data-i18n="btn_ag_win">Skydive → 1Password venster</button>
+          <button class="warn" onclick="simAgentGuard('payment')" data-i18n="btn_ag_pay">Freefall → Betaling (zonder OK)</button>
+          <button class="danger" onclick="simAgentGuard('hijack')" data-i18n="btn_ag_hij">Scherm Prompt-Injection</button>
+          <button onclick="simAgentGuard('ok')" data-i18n="btn_ag_ok">Normale actie (Calendar)</button>
         </div>
-        <pre id="agent-out">Nog geen agent-actie getest.</pre>
+        <pre id="agent-out" data-i18n="agent_idle">Nog geen agent-actie getest.</pre>
       </div>
       <div class="card">
-        <strong>Zelflerende Signatuur-Bibliotheek</strong>
+        <strong data-i18n="pat_title">Zelflerende Signatuur-Bibliotheek</strong>
         <table>
-          <thead><tr><th>Patroon</th><th>Type</th><th>Hits</th></tr></thead>
+          <thead><tr><th data-i18n="th_pattern">Patroon</th><th data-i18n="th_type">Type</th><th>Hits</th></tr></thead>
           <tbody id="patterns-body"></tbody>
         </table>
       </div>
@@ -197,38 +203,38 @@
     <section id="tab-fysiek" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:14px;">
       <div class="grid-2">
         <div class="card" style="display:flex; flex-direction:column; gap:10px;">
-          <strong>USB / Hardware-Schild (Zero-Trust)</strong>
+          <strong data-i18n="usb_title">USB / Hardware-Schild (Zero-Trust)</strong>
           <div class="row">
-            <button onclick="simUsb('ok')">Goedgekeurde USB (OK)</button>
-            <button class="danger" onclick="simUsb('bulk')">Goedgekeurde USB (Bulk-kopie)</button>
-            <button class="danger" onclick="simUsb('badusb')">BadUSB aanval</button>
+            <button onclick="simUsb('ok')" data-i18n="btn_usb_ok">Goedgekeurde USB (OK)</button>
+            <button class="danger" onclick="simUsb('bulk')" data-i18n="btn_usb_bulk">Goedgekeurde USB (Bulk-kopie)</button>
+            <button class="danger" onclick="simUsb('badusb')" data-i18n="btn_usb_bad">BadUSB aanval</button>
           </div>
-          <pre id="usb-out">Nog geen USB-test uitgevoerd.</pre>
+          <pre id="usb-out" data-i18n="usb_idle">Nog geen USB-test uitgevoerd.</pre>
         </div>
         <div class="card" style="display:flex; flex-direction:column; gap:10px;">
-          <strong>Fysiek Deursysteem (Zero-Trust)</strong>
+          <strong data-i18n="door_title">Fysiek Deursysteem (Zero-Trust)</strong>
           <div class="row">
-            <button onclick="simDoor('ok')">Normale scan (09:00)</button>
-            <button class="warn" onclick="simDoor('night')">Serverruimte (03:00)</button>
-            <button class="danger" onclick="simDoor('clone')">Gekloonde pas</button>
+            <button onclick="simDoor('ok')" data-i18n="btn_door_ok">Normale scan (09:00)</button>
+            <button class="warn" onclick="simDoor('night')" data-i18n="btn_door_night">Serverruimte (03:00)</button>
+            <button class="danger" onclick="simDoor('clone')" data-i18n="btn_door_clone">Gekloonde pas</button>
           </div>
-          <pre id="door-out">Nog geen deur-test uitgevoerd.</pre>
+          <pre id="door-out" data-i18n="door_idle">Nog geen deur-test uitgevoerd.</pre>
         </div>
       </div>
       <div class="card" style="display:flex; flex-direction:column; gap:10px;">
-        <strong>Nextcloud Monitor (NOOIT geblokt — alleen alert)</strong>
-        <div class="muted">Nextcloud blijft altijd bereikbaar. Bij veranderlijk verkeer wordt alleen een waarschuwing gelogd; alleen kwaadaardige <code>netcat (nc)</code> reverse-shells worden direct geblokkeerd.</div>
+        <strong data-i18n="nc_title">Nextcloud Monitor (NOOIT geblokt — alleen alert)</strong>
+        <div class="muted" data-i18n="nc_sub">Nextcloud blijft altijd bereikbaar. Bij veranderlijk verkeer wordt alleen een waarschuwing gelogd; alleen kwaadaardige netcat (nc) reverse-shells worden direct geblokkeerd.</div>
         <div class="row">
-          <button onclick="simNextcloud('stable')">Stabiel verkeer (OK)</button>
-          <button class="warn" onclick="simNextcloud('volatile-out')">Veranderlijk (Binnen → Buiten · alert)</button>
-          <button class="warn" onclick="simNextcloud('volatile-in')">Veranderlijk (Buiten → Binnen · alert)</button>
+          <button onclick="simNextcloud('stable')" data-i18n="btn_nc_ok">Stabiel verkeer (OK)</button>
+          <button class="warn" onclick="simNextcloud('volatile-out')" data-i18n="btn_nc_out">Veranderlijk (Binnen → Buiten · alert)</button>
+          <button class="warn" onclick="simNextcloud('volatile-in')" data-i18n="btn_nc_in">Veranderlijk (Buiten → Binnen · alert)</button>
         </div>
-        <pre id="nc-out">Nog geen Nextcloud-verkeer getest.</pre>
+        <pre id="nc-out" data-i18n="nc_idle">Nog geen Nextcloud-verkeer getest.</pre>
       </div>
       <div class="card">
-        <strong>Cloud &amp; On-Prem Koppelingen</strong>
+        <strong data-i18n="cloud_title">Cloud &amp; On-Prem Koppelingen</strong>
         <table>
-          <thead><tr><th>Platform</th><th>Aansluitmethode</th><th>Status</th><th>Bevroren sessies</th></tr></thead>
+          <thead><tr><th>Platform</th><th data-i18n="th_method">Aansluitmethode</th><th>Status</th><th data-i18n="th_frozen">Bevroren sessies</th></tr></thead>
           <tbody id="cloud-body"></tbody>
         </table>
       </div>
@@ -267,14 +273,14 @@
       if (data.global_killed || data.blocked_sources.length > 0) {
         dot.classList.add('err');
         badge.className = 'badge err-txt';
-        badge.textContent = data.global_killed ? 'ROOD — Noodrem actief' : 'ROOD — Bronnen op slot';
+        badge.textContent = data.global_killed ? t('st_kill') : t('st_err');
       } else if (data.risk_score >= 40) {
         dot.classList.add('warn');
         badge.className = 'badge warn-txt';
-        badge.textContent = 'ORANJE — Verhoogde waakzaamheid';
+        badge.textContent = t('st_warn');
       } else {
         badge.className = 'badge ok-txt';
-        badge.textContent = 'GROEN — Bescherming actief';
+        badge.textContent = t('st_ok');
       }
 
       const banner = document.getElementById('lock-banner');
@@ -420,7 +426,109 @@
       out.textContent = btoa(String.fromCharCode(...new Uint8Array(enc)));
     }
 
-    refreshStatus();
+    const I18N = {
+      nl: {
+        title:"AI-Schild — Live Server", subtitle:"Hybride verdediging: Internet/Edge, Interne AI-Gateway, Menskant Crypto, USB/Hardware, Deursysteem & Cloud-koppelingen.",
+        admin_ph:"Admin-token (optioneel)", btn_kill:"Noodrem", btn_refresh:"Vernieuwen", lock_title:"DEUR OP SLOT (HTTP 403):", btn_unlock:"Ontgrendel (Admin)",
+        tab_overview:"Overzicht", tab_inbound:"Push & Valkuilen", tab_human:"Menskant Crypto", tab_ai:"AI-Gateway & Intel", tab_phys:"USB, Deur & Cloud",
+        kpi_push:"Push-aanvallen gestopt", kpi_tarpit:"Bots in Tarpit", kpi_canary:"Canary-valkuilen", kpi_dlp:"DLP / Injecties",
+        audit_title:"Live Audit Log (AVG metadata)", audit_sub:"Geen plaintext wachtwoorden of biometrie", th_time:"Tijd", th_layer:"Laag", th_event:"Gebeurtenis",
+        push_title:"Anti-Push-Aanval Test (echte API)", btn_burst:"Burst (4x Push-bombing)", push_idle:"Nog geen push-aanval getest.",
+        trap_title:"Tarpit & Canary Valkuil Test (echte API)", btn_tarpit:"AI-Scraper → Tarpit", btn_canary:"Canary API-key aanraken", trap_idle:"Nog geen valkuil getest.",
+        crypto_title:"Client-side Toetsaanslag-Encryptie (Web Crypto API · AES-256-GCM)", crypto_sub:"Wat je hier typt wordt lokaal in de browser versleuteld voordat het naar buiten zou gaan.", crypto_ph:"Typ een wachtwoord of bericht...", wait_input:"Wacht op invoer…",
+        gw_title:"Interne AI-Gateway (DLP + Prompt Injection + Seed Phrase)", gw_ph:"Test een prompt via de backend...", btn_scan:"Scan via /api/ai/scan", wait_scan:"Wacht op scan…",
+        agent_sub:"Beschermt tegen scherm-kijkende en klikkende AI-agents: verbergt gevoelige vensters, vraagt menselijke OK bij risicovolle acties en stopt gekaapte scherm-injecties.",
+        btn_ag_win:"Skydive → 1Password venster", btn_ag_pay:"Freefall → Betaling (zonder OK)", btn_ag_hij:"Scherm Prompt-Injection", btn_ag_ok:"Normale actie (Calendar)", agent_idle:"Nog geen agent-actie getest.",
+        pat_title:"Zelflerende Signatuur-Bibliotheek", th_pattern:"Patroon", th_type:"Type",
+        usb_title:"USB / Hardware-Schild (Zero-Trust)", btn_usb_ok:"Goedgekeurde USB (OK)", btn_usb_bulk:"Goedgekeurde USB (Bulk-kopie)", btn_usb_bad:"BadUSB aanval", usb_idle:"Nog geen USB-test uitgevoerd.",
+        door_title:"Fysiek Deursysteem (Zero-Trust)", btn_door_ok:"Normale scan (09:00)", btn_door_night:"Serverruimte (03:00)", btn_door_clone:"Gekloonde pas", door_idle:"Nog geen deur-test uitgevoerd.",
+        nc_title:"Nextcloud Monitor (NOOIT geblokt — alleen alert)", nc_sub:"Nextcloud blijft altijd bereikbaar. Bij veranderlijk verkeer wordt alleen een waarschuwing gelogd; alleen kwaadaardige netcat (nc) reverse-shells worden direct geblokkeerd.",
+        btn_nc_ok:"Stabiel verkeer (OK)", btn_nc_out:"Veranderlijk (Binnen → Buiten · alert)", btn_nc_in:"Veranderlijk (Buiten → Binnen · alert)", nc_idle:"Nog geen Nextcloud-verkeer getest.",
+        cloud_title:"Cloud & On-Prem Koppelingen", th_method:"Aansluitmethode", th_frozen:"Bevroren sessies",
+        st_ok:"GROEN — Bescherming actief", st_warn:"ORANJE — Verhoogde waakzaamheid", st_err:"ROOD — Bronnen op slot", st_kill:"ROOD — Noodrem actief"
+      },
+      en: {
+        title:"AI-Schild — Live Server", subtitle:"Hybrid defense: Internet/Edge, Internal AI Gateway, Human-Side Crypto, USB/Hardware, Door Access & Cloud connectors.",
+        admin_ph:"Admin token (optional)", btn_kill:"Kill Switch", btn_refresh:"Refresh", lock_title:"DOOR LOCKED (HTTP 403):", btn_unlock:"Unlock (Admin)",
+        tab_overview:"Overview", tab_inbound:"Push & Traps", tab_human:"Human Crypto", tab_ai:"AI Gateway & Intel", tab_phys:"USB, Door & Cloud",
+        kpi_push:"Push attacks stopped", kpi_tarpit:"Bots in Tarpit", kpi_canary:"Canary traps", kpi_dlp:"DLP / Injections",
+        audit_title:"Live Audit Log (GDPR metadata)", audit_sub:"No plaintext passwords or biometrics", th_time:"Time", th_layer:"Layer", th_event:"Event",
+        push_title:"Anti-Push Attack Test (live API)", btn_burst:"Burst (4x Push bombing)", push_idle:"No push attack tested yet.",
+        trap_title:"Tarpit & Canary Trap Test (live API)", btn_tarpit:"AI Scraper → Tarpit", btn_canary:"Touch Canary API key", trap_idle:"No trap tested yet.",
+        crypto_title:"Client-Side Keystroke Encryption (Web Crypto API · AES-256-GCM)", crypto_sub:"What you type here is encrypted locally in your browser before leaving your device.", crypto_ph:"Type a password or message...", wait_input:"Waiting for input…",
+        gw_title:"Internal AI Gateway (DLP + Prompt Injection + Seed Phrase)", gw_ph:"Test a prompt via the backend...", btn_scan:"Scan via /api/ai/scan", wait_scan:"Waiting for scan…",
+        agent_sub:"Protects against screen-watching & clicking AI agents: hides sensitive windows, requires human OK for risky actions, and stops hijacked screen injections.",
+        btn_ag_win:"Skydive → 1Password window", btn_ag_pay:"Freefall → Payment (no OK)", btn_ag_hij:"Screen Prompt Injection", btn_ag_ok:"Normal action (Calendar)", agent_idle:"No agent action tested yet.",
+        pat_title:"Self-Learning Signature Library", th_pattern:"Pattern", th_type:"Type",
+        usb_title:"USB / Hardware Shield (Zero-Trust)", btn_usb_ok:"Approved USB (OK)", btn_usb_bulk:"Approved USB (Bulk copy)", btn_usb_bad:"BadUSB attack", usb_idle:"No USB test executed yet.",
+        door_title:"Physical Door System (Zero-Trust)", btn_door_ok:"Normal scan (09:00)", btn_door_night:"Server room (03:00)", btn_door_clone:"Cloned badge", door_idle:"No door test executed yet.",
+        nc_title:"Nextcloud Monitor (NEVER blocked — alert only)", nc_sub:"Nextcloud always stays reachable. Volatile traffic only logs an alert; malicious netcat (nc) reverse shells are blocked immediately.",
+        btn_nc_ok:"Stable traffic (OK)", btn_nc_out:"Volatile (Inside → Out · alert)", btn_nc_in:"Volatile (Outside → In · alert)", nc_idle:"No Nextcloud traffic tested yet.",
+        cloud_title:"Cloud & On-Prem Connectors", th_method:"Integration method", th_frozen:"Frozen sessions",
+        st_ok:"GREEN — Protection active", st_warn:"AMBER — Elevated vigilance", st_err:"RED — Sources locked", st_kill:"RED — Kill Switch active"
+      },
+      es: {
+        title:"AI-Schild — Servidor en vivo", subtitle:"Defensa híbrida: Internet/Edge, Gateway IA interna, Cripto humana, USB/Hardware, Puertas y Nube.",
+        admin_ph:"Token admin (opcional)", btn_kill:"Paro total", btn_refresh:"Actualizar", lock_title:"PUERTA BLOQUEADA (HTTP 403):", btn_unlock:"Desbloquear (Admin)",
+        tab_overview:"Resumen", tab_inbound:"Push y Trampas", tab_human:"Cripto Humana", tab_ai:"Gateway IA e Intel", tab_phys:"USB, Puerta y Nube",
+        kpi_push:"Ataques push detenidos", kpi_tarpit:"Bots en Tarpit", kpi_canary:"Trampas canary", kpi_dlp:"DLP / Inyecciones",
+        audit_title:"Registro de auditoría (RGPD)", audit_sub:"Sin contraseñas ni biometría en texto plano", th_time:"Hora", th_layer:"Capa", th_event:"Evento",
+        push_title:"Prueba Anti-Push (API real)", btn_burst:"Ráfaga (4x Push bombing)", push_idle:"Aún no se probó un ataque push.",
+        trap_title:"Prueba Tarpit y Canary (API real)", btn_tarpit:"Scraper IA → Tarpit", btn_canary:"Tocar clave Canary", trap_idle:"Aún no se probó ninguna trampa.",
+        crypto_title:"Cifrado local de pulsaciones (Web Crypto API · AES-256-GCM)", crypto_sub:"Lo que escribes se cifra localmente en el navegador antes de salir del dispositivo.", crypto_ph:"Escribe una contraseña o mensaje...", wait_input:"Esperando entrada…",
+        gw_title:"Gateway IA Interna (DLP + Inyección + Seed Phrase)", gw_ph:"Prueba un prompt en el backend...", btn_scan:"Escanear vía /api/ai/scan", wait_scan:"Esperando escaneo…",
+        agent_sub:"Protege contra agentes IA que ven y hacen clic en la pantalla: oculta ventanas sensibles, pide confirmación humana y frena inyecciones.",
+        btn_ag_win:"Skydive → ventana 1Password", btn_ag_pay:"Freefall → Pago (sin OK)", btn_ag_hij:"Inyección en pantalla", btn_ag_ok:"Acción normal (Calendar)", agent_idle:"Aún no se probó ningún agente.",
+        pat_title:"Biblioteca de firmas autoaprendiz", th_pattern:"Patrón", th_type:"Tipo",
+        usb_title:"Escudo USB / Hardware (Zero-Trust)", btn_usb_ok:"USB aprobado (OK)", btn_usb_bulk:"USB aprobado (Copia masiva)", btn_usb_bad:"Ataque BadUSB", usb_idle:"Aún no se probó USB.",
+        door_title:"Control físico de puertas (Zero-Trust)", btn_door_ok:"Escaneo normal (09:00)", btn_door_night:"Sala servidores (03:00)", btn_door_clone:"Tarjeta clonada", door_idle:"Aún no se probó puerta.",
+        nc_title:"Monitor Nextcloud (NUNCA bloqueado — solo alerta)", nc_sub:"Nextcloud siempre sigue accesible. El tráfico variable solo genera alerta; las shells inversas netcat (nc) sí se bloquean.",
+        btn_nc_ok:"Tráfico estable (OK)", btn_nc_out:"Variable (Dentro → Fuera · alerta)", btn_nc_in:"Variable (Fuera → Dentro · alerta)", nc_idle:"Aún no se probó Nextcloud.",
+        cloud_title:"Conectores Cloud y On-Prem", th_method:"Método de conexión", th_frozen:"Sesiones congeladas",
+        st_ok:"VERDE — Protección activa", st_warn:"ÁMBAR — Vigilancia elevada", st_err:"ROJO — Fuentes bloqueadas", st_kill:"ROJO — Paro total activo"
+      },
+      de: {
+        title:"AI-Schild — Live-Server", subtitle:"Hybride Abwehr: Internet/Edge, internes KI-Gateway, Mensch-Krypto, USB/Hardware, Türsystem & Cloud.",
+        admin_ph:"Admin-Token (optional)", btn_kill:"Not-Aus", btn_refresh:"Aktualisieren", lock_title:"TÜR GESPERRT (HTTP 403):", btn_unlock:"Entsperren (Admin)",
+        tab_overview:"Übersicht", tab_inbound:"Push & Fallen", tab_human:"Mensch-Krypto", tab_ai:"KI-Gateway & Intel", tab_phys:"USB, Tür & Cloud",
+        kpi_push:"Push-Angriffe gestoppt", kpi_tarpit:"Bots im Tarpit", kpi_canary:"Canary-Fallen", kpi_dlp:"DLP / Injektionen",
+        audit_title:"Live-Audit-Log (DSGVO-Metadaten)", audit_sub:"Keine Klartext-Passwörter oder Biometrie", th_time:"Zeit", th_layer:"Schicht", th_event:"Ereignis",
+        push_title:"Anti-Push-Angriffstest (Live-API)", btn_burst:"Burst (4x Push-Bombing)", push_idle:"Noch kein Push-Angriff getestet.",
+        trap_title:"Tarpit- & Canary-Fallentest (Live-API)", btn_tarpit:"KI-Scraper → Tarpit", btn_canary:"Canary-API-Key berühren", trap_idle:"Noch keine Falle getestet.",
+        crypto_title:"Clientseitige Tasten-Verschlüsselung (Web Crypto API · AES-256-GCM)", crypto_sub:"Eingaben werden lokal im Browser verschlüsselt, bevor sie das Gerät verlassen.", crypto_ph:"Passwort oder Nachricht eingeben...", wait_input:"Warte auf Eingabe…",
+        gw_title:"Internes KI-Gateway (DLP + Prompt Injection + Seed Phrase)", gw_ph:"Prompt über das Backend testen...", btn_scan:"Scannen via /api/ai/scan", wait_scan:"Warte auf Scan…",
+        agent_sub:"Schützt vor Bildschirm-KI-Agenten: verbirgt sensible Fenster, verlangt menschliche Freigabe und stoppt Prompt-Injections auf dem Bildschirm.",
+        btn_ag_win:"Skydive → 1Password-Fenster", btn_ag_pay:"Freefall → Zahlung (ohne OK)", btn_ag_hij:"Bildschirm-Prompt-Injection", btn_ag_ok:"Normale Aktion (Calendar)", agent_idle:"Noch keine Agent-Aktion getestet.",
+        pat_title:"Selbstlernende Signatur-Bibliothek", th_pattern:"Muster", th_type:"Typ",
+        usb_title:"USB- / Hardware-Schild (Zero-Trust)", btn_usb_ok:"Freigegebener USB (OK)", btn_usb_bulk:"Freigegebener USB (Massenkopie)", btn_usb_bad:"BadUSB-Angriff", usb_idle:"Noch kein USB-Test ausgeführt.",
+        door_title:"Physisches Türsystem (Zero-Trust)", btn_door_ok:"Normaler Scan (09:00)", btn_door_night:"Serverraum (03:00)", btn_door_clone:"Geklonter Ausweis", door_idle:"Noch kein Türtest ausgeführt.",
+        nc_title:"Nextcloud-Monitor (NIE blockiert — nur Alarm)", nc_sub:"Nextcloud bleibt immer erreichbar. Schwankender Verkehr erzeugt nur eine Warnung; bösartige netcat-(nc)-Reverse-Shells werden sofort blockiert.",
+        btn_nc_ok:"Stabiler Verkehr (OK)", btn_nc_out:"Schwankend (Innen → Außen · Alarm)", btn_nc_in:"Schwankend (Außen → Innen · Alarm)", nc_idle:"Noch kein Nextcloud-Verkehr getestet.",
+        cloud_title:"Cloud- & On-Prem-Verbindungen", th_method:"Anbindungsmethode", th_frozen:"Eingefrorene Sitzungen",
+        st_ok:"GRÜN — Schutz aktiv", st_warn:"ORANGE — Erhöhte Wachsamkeit", st_err:"ROT — Quellen gesperrt", st_kill:"ROT — Not-Aus aktiv"
+      }
+    };
+    let curLang = localStorage.getItem('ai_schild_lang') || 'nl';
+    function t(k) { return (I18N[curLang] && I18N[curLang][k]) || I18N.nl[k] || k; }
+    function setLang(lang) {
+      if (!I18N[lang]) lang = 'nl';
+      curLang = lang;
+      localStorage.setItem('ai_schild_lang', lang);
+      document.documentElement.lang = lang;
+      const sel = document.getElementById('lang-select');
+      if (sel) sel.value = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (I18N[lang][key]) el.setAttribute('placeholder', I18N[lang][key]);
+      });
+      refreshStatus();
+    }
+
+    setLang(curLang);
   </script>
 </body>
 </html>

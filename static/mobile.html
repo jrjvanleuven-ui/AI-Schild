@@ -121,28 +121,36 @@
           <strong style="font-size:17px;">AI-Schild Mobiel</strong>
           <div class="muted" id="profile-subtitle">Privé &amp; Crypto bescherming</div>
         </div>
-        <span class="status-pill"><span id="top-dot" class="dot"></span><span id="top-status">Actief</span></span>
+        <div class="row">
+          <select id="m-lang-select" onchange="setMobileLang(this.value)" aria-label="Language" style="width:auto; padding:5px 7px; font-size:12px;">
+            <option value="nl">🇳🇱 NL</option>
+            <option value="en">🇬🇧 EN</option>
+            <option value="es">🇪🇸 ES</option>
+            <option value="de">🇩🇪 DE</option>
+          </select>
+          <span class="status-pill"><span id="top-dot" class="dot"></span><span id="top-status">Actief</span></span>
+        </div>
       </div>
       <div class="mode-switch" role="tablist" aria-label="Profiel">
-        <button id="mode-prive" class="active" onclick="setMode('prive')">Privé / Crypto</button>
-        <button id="mode-zakelijk" onclick="setMode('zakelijk')">Zakelijk</button>
+        <button id="mode-prive" class="active" onclick="setMode('prive')" data-i18n="mode_priv">Privé / Crypto</button>
+        <button id="mode-zakelijk" onclick="setMode('zakelijk')" data-i18n="mode_biz">Zakelijk</button>
       </div>
     </div>
 
     <!-- SCREEN 1: SCHILD / HOME -->
     <div id="screen-home" class="screen" style="display:flex; flex-direction:column; gap:12px;">
       <div id="hero-card" class="card shield-hero">
-        <div style="font-size:16px; font-weight:700;" id="hero-title">Schild staat AAN</div>
-        <div class="muted" id="hero-desc">
+        <div style="font-size:16px; font-weight:700;" id="hero-title" data-i18n="hero_on">Schild staat AAN</div>
+        <div class="muted" id="hero-desc" data-i18n="hero_desc">
           Biometrie (FaceID / vingerafdruk) blijft 100% lokaal op deze telefoon via Passkeys.
         </div>
         <div class="grid-2">
           <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:8px;">
-            <div class="muted">Aanvallen gestopt</div>
+            <div class="muted" data-i18n="kpi_stopped">Aanvallen gestopt</div>
             <div id="m-blocked" style="font-size:20px; font-weight:700;">0</div>
           </div>
           <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:8px;">
-            <div class="muted">Status deuren</div>
+            <div class="muted" data-i18n="kpi_doors">Status deuren</div>
             <div id="m-doors" style="font-size:20px; font-weight:700;" class="ok-txt">OK</div>
           </div>
         </div>
@@ -150,51 +158,51 @@
 
       <!-- Prive Quick Actions -->
       <div id="prive-cards" class="card">
-        <strong>Privé &amp; Bitcoin Bescherming</strong>
-        <button class="action" onclick="checkClipboardAddress()">Controleer klembord (anti-kaper BTC/IBAN)</button>
-        <button class="action warn" onclick="simulatePhishingCheck()">Test phishing-link / AI-scam controle</button>
-        <button class="action primary" onclick="simulatePasskey()">Verifieer met FaceID / Vingerafdruk (lokaal)</button>
-        <pre id="prive-out">Klaar om te controleren. Seed phrases worden nooit verstuurd.</pre>
+        <strong data-i18n="priv_title">Privé &amp; Bitcoin Bescherming</strong>
+        <button class="action" onclick="checkClipboardAddress()" data-i18n="btn_clip">Controleer klembord (anti-kaper BTC/IBAN)</button>
+        <button class="action warn" onclick="simulatePhishingCheck()" data-i18n="btn_phish">Test phishing-link / AI-scam controle</button>
+        <button class="action primary" onclick="simulatePasskey()" data-i18n="btn_passkey">Verifieer met FaceID / Vingerafdruk (lokaal)</button>
+        <pre id="prive-out" data-i18n="priv_idle">Klaar om te controleren. Seed phrases worden nooit verstuurd.</pre>
       </div>
 
       <!-- Zakelijk Quick Actions -->
       <div id="zakelijk-cards" class="card hidden">
-        <strong>Zakelijke Beveiliging</strong>
-        <button class="action warn" onclick="simMobilePush()">Test MFA Push-aanval (Number Match)</button>
-        <button class="action danger" onclick="simPanicLock()">NOODKNOP: Bevries zakelijke sessies</button>
-        <button class="action" onclick="simUsbCable()">Check oplaadkabel / USB-poort (Juice Jacking)</button>
-        <pre id="zakelijk-out">Gekoppeld aan AI-Schild server (M365, Google, AWS, Nextcloud).</pre>
+        <strong data-i18n="biz_title">Zakelijke Beveiliging</strong>
+        <button class="action warn" onclick="simMobilePush()" data-i18n="btn_mpush">Test MFA Push-aanval (Number Match)</button>
+        <button class="action danger" onclick="simPanicLock()" data-i18n="btn_panic">NOODKNOP: Bevries zakelijke sessies</button>
+        <button class="action" onclick="simUsbCable()" data-i18n="btn_cable">Check oplaadkabel / USB-poort (Juice Jacking)</button>
+        <pre id="zakelijk-out" data-i18n="biz_idle">Gekoppeld aan AI-Schild server (M365, Google, AWS, Nextcloud).</pre>
       </div>
     </div>
 
     <!-- SCREEN 2: SCANNER (Seed Phrase / DLP / Injection) -->
     <div id="screen-scan" class="screen hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card">
-        <strong id="scan-title">Scan bericht, link of prompt</strong>
-        <div class="muted">Controleert vóórdat je iets plakt in een AI-app, e-mail of browser (via de AI-Schild API).</div>
+        <strong id="scan-title" data-i18n="scan_title">Scan bericht, link of prompt</strong>
+        <div class="muted" data-i18n="scan_sub">Controleert vóórdat je iets plakt in een AI-app, e-mail of browser (via de AI-Schild API).</div>
         <div class="grid-2">
-          <button class="action" onclick="fillMobile('seed')">Test Seed Phrase</button>
-          <button class="action" onclick="fillMobile('inj')">Test Prompt Injection</button>
+          <button class="action" onclick="fillMobile('seed')" data-i18n="btn_seed">Test Seed Phrase</button>
+          <button class="action" onclick="fillMobile('inj')" data-i18n="btn_inj">Test Prompt Injection</button>
         </div>
-        <textarea id="m-prompt" rows="4" placeholder="Plak hier verdachte tekst, IBAN, link of prompt..."></textarea>
-        <button class="action primary" onclick="runMobileScan()">Controleer nu</button>
-        <pre id="m-scan-out">Wacht op invoer…</pre>
+        <textarea id="m-prompt" rows="4" placeholder="Plak hier verdachte tekst, IBAN, link of prompt..." data-i18n-ph="scan_ph"></textarea>
+        <button class="action primary" onclick="runMobileScan()" data-i18n="btn_check">Controleer nu</button>
+        <pre id="m-scan-out" data-i18n="wait_in">Wacht op invoer…</pre>
       </div>
     </div>
 
     <!-- SCREEN 3: KLUIS (Client-side Crypto) -->
     <div id="screen-vault" class="screen hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="card">
-        <strong>Lokale Versleuteling (Menskant)</strong>
-        <div class="muted">Alles wat je hier typt wordt lokaal op je telefoon versleuteld met AES-256-GCM. Externe AI-modellen kunnen het niet lezen.</div>
-        <input id="m-secret" type="text" placeholder="Typ gevoelige notitie of wachtwoord..." oninput="encryptMobile()" autocomplete="off" />
-        <pre id="m-cipher" class="mono">Wacht op invoer…</pre>
+        <strong data-i18n="vault_title">Lokale Versleuteling (Menskant)</strong>
+        <div class="muted" data-i18n="vault_sub">Alles wat je hier typt wordt lokaal op je telefoon versleuteld met AES-256-GCM. Externe AI-modellen kunnen het niet lezen.</div>
+        <input id="m-secret" type="text" placeholder="Typ gevoelige notitie of wachtwoord..." data-i18n-ph="vault_ph" oninput="encryptMobile()" autocomplete="off" />
+        <pre id="m-cipher" class="mono" data-i18n="wait_in">Wacht op invoer…</pre>
       </div>
       <div class="card">
-        <strong>Eerlijke mobiele richtlijn</strong>
-        <div class="muted">
-          • Bewaar Bitcoin seed phrases altijd <strong>offline op papier/metaal</strong>.<br/>
-          • Voor systeem-brede VPN/DNS-filtering en USB-blokkering op OS-niveau is een native iOS/Android-app de vervolgstap.
+        <strong data-i18n="guide_title">Eerlijke mobiele richtlijn</strong>
+        <div class="muted" data-i18n="guide_sub">
+          • Bewaar Bitcoin seed phrases altijd offline op papier/metaal.<br/>
+          • Voor systeem-brede VPN/DNS-filtering en USB-blokkering op OS-niveau is de native iOS/Android-app de vervolgstap.
         </div>
       </div>
     </div>
@@ -203,9 +211,9 @@
   <!-- Bottom Tab Navigation -->
   <nav class="bottom-nav" aria-label="Mobiele navigatie">
     <div class="bottom-nav-inner">
-      <button class="nav-btn active" data-screen="home" onclick="openScreen('home')">Schild</button>
-      <button class="nav-btn" data-screen="scan" onclick="openScreen('scan')">Scanner</button>
-      <button class="nav-btn" data-screen="vault" onclick="openScreen('vault')">Crypto</button>
+      <button class="nav-btn active" data-screen="home" onclick="openScreen('home')" data-i18n="nav_shield">Schild</button>
+      <button class="nav-btn" data-screen="scan" onclick="openScreen('scan')" data-i18n="nav_scan">Scanner</button>
+      <button class="nav-btn" data-screen="vault" onclick="openScreen('vault')" data-i18n="nav_crypto">Crypto</button>
     </div>
   </nav>
 
@@ -330,6 +338,96 @@
       out.textContent = btoa(String.fromCharCode(...new Uint8Array(enc)));
     }
 
+    const M_I18N = {
+      nl: {
+        mode_priv:"Privé / Crypto", mode_biz:"Zakelijk", hero_on:"Schild staat AAN",
+        hero_desc:"Biometrie (FaceID / vingerafdruk) blijft 100% lokaal op deze telefoon via Passkeys.",
+        kpi_stopped:"Aanvallen gestopt", kpi_doors:"Status deuren",
+        priv_title:"Privé & Bitcoin Bescherming", btn_clip:"Controleer klembord (anti-kaper BTC/IBAN)",
+        btn_phish:"Test phishing-link / AI-scam controle", btn_passkey:"Verifieer met FaceID / Vingerafdruk (lokaal)",
+        priv_idle:"Klaar om te controleren. Seed phrases worden nooit verstuurd.",
+        biz_title:"Zakelijke Beveiliging", btn_mpush:"Test MFA Push-aanval (Number Match)",
+        btn_panic:"NOODKNOP: Bevries zakelijke sessies", btn_cable:"Check oplaadkabel / USB-poort (Juice Jacking)",
+        biz_idle:"Gekoppeld aan AI-Schild server (M365, Google, AWS, Nextcloud).",
+        scan_title:"Scan bericht, link of prompt", scan_sub:"Controleert vóórdat je iets plakt in een AI-app, e-mail of browser (via de AI-Schild API).",
+        btn_seed:"Test Seed Phrase", btn_inj:"Test Prompt Injection", scan_ph:"Plak hier verdachte tekst, IBAN, link of prompt...",
+        btn_check:"Controleer nu", wait_in:"Wacht op invoer…",
+        vault_title:"Lokale Versleuteling (Menskant)", vault_sub:"Alles wat je hier typt wordt lokaal op je telefoon versleuteld met AES-256-GCM. Externe AI-modellen kunnen het niet lezen.",
+        vault_ph:"Typ gevoelige notitie of wachtwoord...", guide_title:"Eerlijke mobiele richtlijn",
+        guide_sub:"• Bewaar Bitcoin seed phrases altijd offline op papier/metaal. • Voor systeem-brede VPN/DNS-filtering en USB-blokkering op OS-niveau is de native iOS/Android-app de vervolgstap.",
+        nav_shield:"Schild", nav_scan:"Scanner", nav_crypto:"Crypto"
+      },
+      en: {
+        mode_priv:"Private / Crypto", mode_biz:"Business", hero_on:"Shield is ON",
+        hero_desc:"Biometrics (FaceID / fingerprint) stay 100% local on this phone via Passkeys.",
+        kpi_stopped:"Attacks stopped", kpi_doors:"Door status",
+        priv_title:"Private & Bitcoin Protection", btn_clip:"Check clipboard (anti-hijack BTC/IBAN)",
+        btn_phish:"Test phishing link / AI scam check", btn_passkey:"Verify with FaceID / Fingerprint (local)",
+        priv_idle:"Ready to check. Seed phrases are never sent.",
+        biz_title:"Business Security", btn_mpush:"Test MFA Push attack (Number Match)",
+        btn_panic:"PANIC: Freeze business sessions", btn_cable:"Check charging cable / USB port (Juice Jacking)",
+        biz_idle:"Connected to AI-Schild server (M365, Google, AWS, Nextcloud).",
+        scan_title:"Scan message, link or prompt", scan_sub:"Checks before you paste into an AI app, email or browser (via the AI-Schild API).",
+        btn_seed:"Test Seed Phrase", btn_inj:"Test Prompt Injection", scan_ph:"Paste suspicious text, IBAN, link or prompt...",
+        btn_check:"Check now", wait_in:"Waiting for input…",
+        vault_title:"Local Encryption (Human-Side)", vault_sub:"Everything you type here is encrypted locally on your phone with AES-256-GCM. External AI models cannot read it.",
+        vault_ph:"Type a sensitive note or password...", guide_title:"Honest mobile guideline",
+        guide_sub:"• Always keep Bitcoin seed phrases offline on paper/metal. • For system-wide VPN/DNS filtering and OS-level USB blocking, use the native iOS/Android app.",
+        nav_shield:"Shield", nav_scan:"Scanner", nav_crypto:"Crypto"
+      },
+      es: {
+        mode_priv:"Privado / Cripto", mode_biz:"Empresa", hero_on:"Escudo ACTIVO",
+        hero_desc:"La biometría (FaceID / huella) permanece 100% local en este teléfono mediante Passkeys.",
+        kpi_stopped:"Ataques detenidos", kpi_doors:"Estado puertas",
+        priv_title:"Protección Privada y Bitcoin", btn_clip:"Comprobar portapapeles (anti-secuestro BTC/IBAN)",
+        btn_phish:"Probar enlace phishing / estafa IA", btn_passkey:"Verificar con FaceID / Huella (local)",
+        priv_idle:"Listo para verificar. Las frases semilla nunca se envían.",
+        biz_title:"Seguridad Empresarial", btn_mpush:"Probar ataque Push MFA (Number Match)",
+        btn_panic:"EMERGENCIA: Congelar sesiones", btn_cable:"Comprobar cable / puerto USB (Juice Jacking)",
+        biz_idle:"Conectado al servidor AI-Schild (M365, Google, AWS, Nextcloud).",
+        scan_title:"Escanear mensaje, enlace o prompt", scan_sub:"Verifica antes de pegar en una app de IA, correo o navegador.",
+        btn_seed:"Probar Seed Phrase", btn_inj:"Probar Inyección", scan_ph:"Pega texto sospechoso, IBAN, enlace o prompt...",
+        btn_check:"Comprobar ahora", wait_in:"Esperando entrada…",
+        vault_title:"Cifrado Local (Lado Humano)", vault_sub:"Todo lo que escribes se cifra localmente con AES-256-GCM. Los modelos de IA externos no pueden leerlo.",
+        vault_ph:"Escribe una nota sensible o contraseña...", guide_title:"Guía móvil honesta",
+        guide_sub:"• Guarda tus seed phrases de Bitcoin siempre offline en papel/metal. • Para filtrado VPN/DNS y bloqueo USB a nivel SO, usa la app nativa iOS/Android.",
+        nav_shield:"Escudo", nav_scan:"Escáner", nav_crypto:"Cripto"
+      },
+      de: {
+        mode_priv:"Privat / Krypto", mode_biz:"Geschäftlich", hero_on:"Schild ist AN",
+        hero_desc:"Biometrie (FaceID / Fingerabdruck) bleibt über Passkeys 100% lokal auf diesem Smartphone.",
+        kpi_stopped:"Angriffe gestoppt", kpi_doors:"Türstatus",
+        priv_title:"Privat- & Bitcoin-Schutz", btn_clip:"Zwischenablage prüfen (Anti-Hijack BTC/IBAN)",
+        btn_phish:"Phishing-Link / KI-Scam testen", btn_passkey:"Mit FaceID / Fingerabdruck prüfen (lokal)",
+        priv_idle:"Bereit zur Prüfung. Seed Phrases werden niemals gesendet.",
+        biz_title:"Unternehmenssicherheit", btn_mpush:"MFA-Push-Angriff testen (Number Match)",
+        btn_panic:"NOTKNOPF: Sitzungen einfrieren", btn_cable:"Ladekabel / USB-Port prüfen (Juice Jacking)",
+        biz_idle:"Mit AI-Schild-Server verbunden (M365, Google, AWS, Nextcloud).",
+        scan_title:"Nachricht, Link oder Prompt scannen", scan_sub:"Prüft vor dem Einfügen in KI-Apps, E-Mails oder Browser.",
+        btn_seed:"Seed Phrase testen", btn_inj:"Prompt-Injection testen", scan_ph:"Verdächtigen Text, IBAN, Link oder Prompt einfügen...",
+        btn_check:"Jetzt prüfen", wait_in:"Warte auf Eingabe…",
+        vault_title:"Lokale Verschlüsselung (Mensch-Seite)", vault_sub:"Alle Eingaben werden lokal mit AES-256-GCM verschlüsselt. Externe KI-Modelle können sie nicht lesen.",
+        vault_ph:"Vertrauliche Notiz oder Passwort eingeben...", guide_title:"Ehrliche Mobil-Richtlinie",
+        guide_sub:"• Bitcoin-Seed-Phrases immer offline auf Papier/Metall aufbewahren. • Für systemweite VPN/DNS-Filterung und USB-Sperre auf OS-Ebene die native iOS/Android-App nutzen.",
+        nav_shield:"Schild", nav_scan:"Scanner", nav_crypto:"Krypto"
+      }
+    };
+    function setMobileLang(lang) {
+      if (!M_I18N[lang]) lang = 'nl';
+      localStorage.setItem('ai_schild_lang', lang);
+      document.documentElement.lang = lang;
+      const sel = document.getElementById('m-lang-select');
+      if (sel) sel.value = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (M_I18N[lang][k]) el.textContent = M_I18N[lang][k];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const k = el.getAttribute('data-i18n-ph');
+        if (M_I18N[lang][k]) el.setAttribute('placeholder', M_I18N[lang][k]);
+      });
+    }
+    setMobileLang(localStorage.getItem('ai_schild_lang') || 'nl');
     syncStatus();
   </script>
 </body>

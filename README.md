@@ -1,5 +1,7 @@
 # AI-Schild
 
+**Taal / Language:** [🇳🇱 Nederlands](README.md) · [🇬🇧 English](README.en.md) · [🇪🇸 Español](README.es.md) · [🇩🇪 Deutsch](README.de.md)
+
 ![AI-Schild Hero Banner](docs/assets/ai-schild-banner.jpg)
 
 Open-source defensieve **AI firewall & stille misleiding (*deception*)** om bedrijven (MKB & Enterprise) én particulieren (o.a. crypto/Bitcoin-bezitters) te beschermen tegen autonome AI-aanvallers, datalekken, push-bombing, kwaadaardige browser-/desktop-agents en fysieke aanvallen.

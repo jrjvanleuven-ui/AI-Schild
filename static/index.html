@@ -287,7 +287,7 @@
       if (data.blocked_sources.length > 0) {
         banner.style.display = 'flex';
         document.getElementById('lock-banner-text').textContent =
-          data.blocked_sources.length + ' bron(nen) geblokkeerd — o.a. ' + data.blocked_sources[0].source;
+          t('lock_summary').replace('{n}', data.blocked_sources.length).replace('{src}', data.blocked_sources[0].source);
       } else {
         banner.style.display = 'none';
       }
@@ -406,20 +406,20 @@
 
     async function adminUnlock() {
       const r = await fetch('/api/admin/unlock', { method: 'POST', headers: adminHeaders() });
-      if (r.status === 401) alert('Vul eerst de geldige SHIELD_ADMIN_TOKEN in bovenaan.');
+      if (r.status === 401) alert(t('alert_admin'));
       refreshStatus();
     }
 
     async function adminKillSwitch() {
       const r = await fetch('/api/admin/kill-switch', { method: 'POST', headers: adminHeaders() });
-      if (r.status === 401) alert('Vul eerst de geldige SHIELD_ADMIN_TOKEN in bovenaan.');
+      if (r.status === 401) alert(t('alert_admin'));
       refreshStatus();
     }
 
     async function encryptLive() {
       const v = document.getElementById('secret-in').value;
       const out = document.getElementById('cipher-out');
-      if (!v) { out.textContent = 'Wacht op invoer…'; return; }
+      if (!v) { out.textContent = t('wait_input'); return; }
       if (!aesKey) aesKey = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt']);
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const enc = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, new TextEncoder().encode(v));
@@ -445,7 +445,8 @@
         nc_title:"Nextcloud Monitor (NOOIT geblokt — alleen alert)", nc_sub:"Nextcloud blijft altijd bereikbaar. Bij veranderlijk verkeer wordt alleen een waarschuwing gelogd; alleen kwaadaardige netcat (nc) reverse-shells worden direct geblokkeerd.",
         btn_nc_ok:"Stabiel verkeer (OK)", btn_nc_out:"Veranderlijk (Binnen → Buiten · alert)", btn_nc_in:"Veranderlijk (Buiten → Binnen · alert)", nc_idle:"Nog geen Nextcloud-verkeer getest.",
         cloud_title:"Cloud & On-Prem Koppelingen", th_method:"Aansluitmethode", th_frozen:"Bevroren sessies",
-        st_ok:"GROEN — Bescherming actief", st_warn:"ORANJE — Verhoogde waakzaamheid", st_err:"ROOD — Bronnen op slot", st_kill:"ROOD — Noodrem actief"
+        st_ok:"GROEN — Bescherming actief", st_warn:"ORANJE — Verhoogde waakzaamheid", st_err:"ROOD — Bronnen op slot", st_kill:"ROOD — Noodrem actief",
+        lock_summary:"{n} bron(nen) geblokkeerd — o.a. {src}", alert_admin:"Vul eerst de geldige SHIELD_ADMIN_TOKEN in bovenaan.", page_title:"AI-Schild — Live Beveiligingsdashboard"
       },
       en: {
         title:"AI-Schild — Live Server", subtitle:"Hybrid defense: Internet/Edge, Internal AI Gateway, Human-Side Crypto, USB/Hardware, Door Access & Cloud connectors.",
@@ -465,7 +466,8 @@
         nc_title:"Nextcloud Monitor (NEVER blocked — alert only)", nc_sub:"Nextcloud always stays reachable. Volatile traffic only logs an alert; malicious netcat (nc) reverse shells are blocked immediately.",
         btn_nc_ok:"Stable traffic (OK)", btn_nc_out:"Volatile (Inside → Out · alert)", btn_nc_in:"Volatile (Outside → In · alert)", nc_idle:"No Nextcloud traffic tested yet.",
         cloud_title:"Cloud & On-Prem Connectors", th_method:"Integration method", th_frozen:"Frozen sessions",
-        st_ok:"GREEN — Protection active", st_warn:"AMBER — Elevated vigilance", st_err:"RED — Sources locked", st_kill:"RED — Kill Switch active"
+        st_ok:"GREEN — Protection active", st_warn:"AMBER — Elevated vigilance", st_err:"RED — Sources locked", st_kill:"RED — Kill Switch active",
+        lock_summary:"{n} source(s) blocked — incl. {src}", alert_admin:"Enter the valid SHIELD_ADMIN_TOKEN at the top first.", page_title:"AI-Schild — Live Security Dashboard"
       },
       es: {
         title:"AI-Schild — Servidor en vivo", subtitle:"Defensa híbrida: Internet/Edge, Gateway IA interna, Cripto humana, USB/Hardware, Puertas y Nube.",
@@ -485,7 +487,8 @@
         nc_title:"Monitor Nextcloud (NUNCA bloqueado — solo alerta)", nc_sub:"Nextcloud siempre sigue accesible. El tráfico variable solo genera alerta; las shells inversas netcat (nc) sí se bloquean.",
         btn_nc_ok:"Tráfico estable (OK)", btn_nc_out:"Variable (Dentro → Fuera · alerta)", btn_nc_in:"Variable (Fuera → Dentro · alerta)", nc_idle:"Aún no se probó Nextcloud.",
         cloud_title:"Conectores Cloud y On-Prem", th_method:"Método de conexión", th_frozen:"Sesiones congeladas",
-        st_ok:"VERDE — Protección activa", st_warn:"ÁMBAR — Vigilancia elevada", st_err:"ROJO — Fuentes bloqueadas", st_kill:"ROJO — Paro total activo"
+        st_ok:"VERDE — Protección activa", st_warn:"ÁMBAR — Vigilancia elevada", st_err:"ROJO — Fuentes bloqueadas", st_kill:"ROJO — Paro total activo",
+        lock_summary:"{n} fuente(s) bloqueada(s) — p. ej. {src}", alert_admin:"Introduce primero el SHIELD_ADMIN_TOKEN válido arriba.", page_title:"AI-Schild — Panel de Seguridad en Vivo"
       },
       de: {
         title:"AI-Schild — Live-Server", subtitle:"Hybride Abwehr: Internet/Edge, internes KI-Gateway, Mensch-Krypto, USB/Hardware, Türsystem & Cloud.",
@@ -505,16 +508,19 @@
         nc_title:"Nextcloud-Monitor (NIE blockiert — nur Alarm)", nc_sub:"Nextcloud bleibt immer erreichbar. Schwankender Verkehr erzeugt nur eine Warnung; bösartige netcat-(nc)-Reverse-Shells werden sofort blockiert.",
         btn_nc_ok:"Stabiler Verkehr (OK)", btn_nc_out:"Schwankend (Innen → Außen · Alarm)", btn_nc_in:"Schwankend (Außen → Innen · Alarm)", nc_idle:"Noch kein Nextcloud-Verkehr getestet.",
         cloud_title:"Cloud- & On-Prem-Verbindungen", th_method:"Anbindungsmethode", th_frozen:"Eingefrorene Sitzungen",
-        st_ok:"GRÜN — Schutz aktiv", st_warn:"ORANGE — Erhöhte Wachsamkeit", st_err:"ROT — Quellen gesperrt", st_kill:"ROT — Not-Aus aktiv"
+        st_ok:"GRÜN — Schutz aktiv", st_warn:"ORANGE — Erhöhte Wachsamkeit", st_err:"ROT — Quellen gesperrt", st_kill:"ROT — Not-Aus aktiv",
+        lock_summary:"{n} Quelle(n) gesperrt — u. a. {src}", alert_admin:"Bitte gib zuerst das gültige SHIELD_ADMIN_TOKEN oben ein.", page_title:"AI-Schild — Live-Sicherheitsdashboard"
       }
     };
-    let curLang = localStorage.getItem('ai_schild_lang') || 'nl';
+    const urlLang = new URLSearchParams(location.search).get('lang');
+    let curLang = (urlLang && I18N[urlLang]) ? urlLang : (localStorage.getItem('ai_schild_lang') || 'nl');
     function t(k) { return (I18N[curLang] && I18N[curLang][k]) || I18N.nl[k] || k; }
     function setLang(lang) {
       if (!I18N[lang]) lang = 'nl';
       curLang = lang;
       localStorage.setItem('ai_schild_lang', lang);
       document.documentElement.lang = lang;
+      document.title = t('page_title');
       const sel = document.getElementById('lang-select');
       if (sel) sel.value = lang;
       document.querySelectorAll('[data-i18n]').forEach(el => {

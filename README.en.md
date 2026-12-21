@@ -18,7 +18,11 @@ Open-source defensive **AI firewall & silent deception** proxy to protect busine
 
 | Live Dashboard (Attack Wave & Door Locked) | Computer-Use Agent Guard (Skydive / Freefall) | Mobile App (Private / Crypto & Business) |
 | :---: | :---: | :---: |
-| ![Dashboard](docs/assets/screenshot-dashboard.png) | ![Agent Guard](docs/assets/screenshot-agent-guard.png) | <img src="docs/assets/screenshot-mobile.png" width="220" alt="Mobile PWA" /> |
+| ![Dashboard EN](docs/assets/screenshot-dashboard-en.png) | ![Agent Guard](docs/assets/screenshot-agent-guard.png) | <img src="docs/assets/screenshot-mobile-en.png" width="220" alt="Mobile PWA EN" /> |
+
+### Multilingual UI (🇳🇱 NL · 🇬🇧 EN · 🇪🇸 ES · 🇩🇪 DE)
+
+![AI-Schild multilingual UI in Dutch, English, Spanish and German](docs/assets/screenshot-multilingual.png)
 
 ---
 

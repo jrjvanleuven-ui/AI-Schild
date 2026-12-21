@@ -20,6 +20,10 @@ Open-source defensieve **AI firewall & stille misleiding (*deception*)** om bedr
 | :---: | :---: | :---: |
 | ![Dashboard](docs/assets/screenshot-dashboard.png) | ![Agent Guard](docs/assets/screenshot-agent-guard.png) | <img src="docs/assets/screenshot-mobile.png" width="220" alt="Mobiele PWA" /> |
 
+### Meertalige UI (🇳🇱 NL · 🇬🇧 EN · 🇪🇸 ES · 🇩🇪 DE)
+
+![AI-Schild meertalige UI in Nederlands, English, Español en Deutsch](docs/assets/screenshot-multilingual.png)
+
 ---
 
 ## Belangrijkste functies
@@ -59,7 +63,8 @@ Open-source defensieve **AI firewall & stille misleiding (*deception*)** om bedr
    - Fysiek deursysteem controle op werktijd en *onmogelijk reizen* / gekloonde passen (`POST /api/door/event`).
    - Modulaire **cloud-connector adapters** (`app/connectors.py`) voor **Microsoft 365 / Azure, Google Workspace / GCP, AWS, Nextcloud** (bewaakt, *nooit* geblokkeerd!) en **On-Premises** met SSRF-allowlist validatie.
 
-8. **Mobiele App (PWA + Native Android/iOS basis)**
+8. **Meertalige UI (`NL` / `EN` / `ES` / `DE`) & Mobiele App**
+   - Ingebouwde taalkiezer zonder externe afhankelijkheden (opgeslagen in `localStorage` en ook direct via `?lang=nl|en|es|de`).
    - Installeerbare **PWA** op `/mobile` met **Privé / Crypto ↔ Zakelijk** profielschakelaar.
    - Native broncode-scaffolds in `mobile-native/android/` (Kotlin / Jetpack Compose + `VpnService` + `UsbGuardReceiver` + `BiometricPrompt`) en `mobile-native/ios/` (Swift / SwiftUI + `NEDNSProxyProvider` + `LocalAuthentication`).
 

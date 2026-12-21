@@ -18,7 +18,11 @@ Open-Source defensiver **KI-Firewall- & Täuschungs-Proxy (*Deception*)** zum Sc
 
 | Live-Dashboard (Deutsch) | Computer-Use Agent Guard (Skydive / Freefall) | Mobile App (Privat / Krypto & Geschäftlich) |
 | :---: | :---: | :---: |
-| ![Dashboard DE](docs/assets/screenshot-dashboard-de.png) | ![Agent Guard](docs/assets/screenshot-agent-guard.png) | <img src="docs/assets/screenshot-mobile.png" width="220" alt="Mobile PWA" /> |
+| ![Dashboard DE](docs/assets/screenshot-dashboard-de.png) | ![Agent Guard](docs/assets/screenshot-agent-guard.png) | <img src="docs/assets/screenshot-mobile-de.png" width="220" alt="Mobile PWA DE" /> |
+
+### Mehrsprachige Oberfläche (🇳🇱 NL · 🇬🇧 EN · 🇪🇸 ES · 🇩🇪 DE)
+
+![AI-Schild mehrsprachige Oberfläche auf Niederländisch, Englisch, Spanisch und Deutsch](docs/assets/screenshot-multilingual.png)
 
 ---
 

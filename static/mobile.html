@@ -118,8 +118,8 @@
     <div class="card">
       <div class="row between">
         <div>
-          <strong style="font-size:17px;">AI-Schild Mobiel</strong>
-          <div class="muted" id="profile-subtitle">Privé &amp; Crypto bescherming</div>
+          <strong style="font-size:17px;" data-i18n="app_title">AI-Schild Mobiel</strong>
+          <div class="muted" id="profile-subtitle" data-i18n="sub_priv">Privé &amp; Crypto bescherming</div>
         </div>
         <div class="row">
           <select id="m-lang-select" onchange="setMobileLang(this.value)" aria-label="Language" style="width:auto; padding:5px 7px; font-size:12px;">
@@ -128,7 +128,7 @@
             <option value="es">🇪🇸 ES</option>
             <option value="de">🇩🇪 DE</option>
           </select>
-          <span class="status-pill"><span id="top-dot" class="dot"></span><span id="top-status">Actief</span></span>
+          <span class="status-pill"><span id="top-dot" class="dot"></span><span id="top-status" data-i18n="st_active">Actief</span></span>
         </div>
       </div>
       <div class="mode-switch" role="tablist" aria-label="Profiel">
@@ -227,9 +227,7 @@
       document.getElementById('mode-zakelijk').classList.toggle('active', mode === 'zakelijk');
       document.getElementById('prive-cards').classList.toggle('hidden', mode !== 'prive');
       document.getElementById('zakelijk-cards').classList.toggle('hidden', mode !== 'zakelijk');
-      document.getElementById('profile-subtitle').textContent = mode === 'prive'
-        ? 'Privé & Crypto bescherming'
-        : 'Zakelijk profiel — gescheiden van privé';
+      document.getElementById('profile-subtitle').textContent = mt(mode === 'prive' ? 'sub_priv' : 'sub_biz');
     }
 
     function openScreen(name) {
@@ -245,32 +243,29 @@
         const total = data.kpis.push_blocked + data.kpis.canary + data.kpis.dlp + data.kpis.usb_blocked + data.kpis.door_blocked;
         document.getElementById('m-blocked').textContent = total;
         const locked = data.blocked_sources.length > 0 || data.global_killed;
-        document.getElementById('m-doors').textContent = locked ? 'OP SLOT' : 'OK';
+        document.getElementById('m-doors').textContent = locked ? mt('door_locked') : mt('door_ok');
         document.getElementById('m-doors').className = locked ? 'err-txt' : 'ok-txt';
         document.getElementById('hero-card').classList.toggle('locked', locked);
-        document.getElementById('hero-title').textContent = locked ? 'Aanval geblokkeerd — op slot' : 'Schild staat AAN';
+        document.getElementById('hero-title').textContent = locked ? mt('hero_locked') : mt('hero_on');
         document.getElementById('top-dot').className = locked ? 'dot err' : 'dot';
-        document.getElementById('top-status').textContent = locked ? 'Op slot' : 'Actief';
+        document.getElementById('top-status').textContent = locked ? mt('st_locked') : mt('st_active');
       } catch (e) {
         document.getElementById('top-dot').className = 'dot warn';
-        document.getElementById('top-status').textContent = 'Offline';
+        document.getElementById('top-status').textContent = mt('st_offline');
       }
     }
 
     function checkClipboardAddress() {
-      const sampleOut = 'Klembord-controle OK (simulatie):\n• Geen verborgen tekenwissel in BTC/IBAN-adres.\n• Tip: controleer altijd de eerste 6 en laatste 6 tekens vóór verzending.';
-      document.getElementById('prive-out').textContent = sampleOut;
+      document.getElementById('prive-out').textContent = mt('out_clip');
     }
 
     function simulatePhishingCheck() {
-      document.getElementById('prive-out').textContent =
-        'GEBLOKKEERD — Verdachte phishing-link!\n"wallet-support-verify[.]example"\nReden: imiteert crypto-support + vraagt om herstelzin.';
+      document.getElementById('prive-out').textContent = mt('out_phish');
     }
 
     function simulatePasskey() {
       const sig = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b => b.toString(16).padStart(2, '0')).join('');
-      document.getElementById('prive-out').textContent =
-        `PASSKEY OK (lokaal geverifieerd)\nGezicht/vingerafdruk verzonden: 0 bytes\nHandtekening: ${sig}...`;
+      document.getElementById('prive-out').textContent = mt('out_passkey').replace('{sig}', sig);
     }
 
     async function simMobilePush() {
@@ -284,15 +279,14 @@
         last = await r.json();
       }
       document.getElementById('zakelijk-out').textContent =
-        `Push-aanval onderschept!\nStatus: ${last.status}\nNumber Match getal: ${last.challenge_number || 'reeds op slot'}`;
+        mt('out_mpush').replace('{st}', last.status).replace('{num}', last.challenge_number || mt('already_locked'));
       syncStatus();
     }
 
     async function simPanicLock() {
       const r = await fetch('/canary/sk_canary_9f2a77c1x81?source=mobiel-noodknop');
       const data = await r.json();
-      document.getElementById('zakelijk-out').textContent =
-        `NOODKNOP GEACTIVEERD!\nTrace: ${data.trace_id}\nAlle gekoppelde cloud-sessies gemarkeerd voor bevriezing.`;
+      document.getElementById('zakelijk-out').textContent = mt('out_panic').replace('{id}', data.trace_id);
       syncStatus();
     }
 
@@ -303,7 +297,7 @@
         body: JSON.stringify({ device_id: 'CABLE-UNKNOWN', is_hid_keyboard: true, keystrokes_per_sec: 720 })
       });
       const data = await r.json();
-      document.getElementById('zakelijk-out').textContent = `Oplaadkabel geblokkeerd!\n${data.message}`;
+      document.getElementById('zakelijk-out').textContent = mt('out_cable').replace('{msg}', data.message);
       syncStatus();
     }
 
@@ -324,14 +318,14 @@
       });
       const data = await r.json();
       document.getElementById('m-scan-out').textContent =
-        `HTTP ${r.status} · Actie: ${data.action}\n` + (data.masked_prompt || data.detail || '');
+        `HTTP ${r.status} · ${mt('lbl_action')}: ${data.action}\n` + (data.masked_prompt || data.detail || '');
       syncStatus();
     }
 
     async function encryptMobile() {
       const v = document.getElementById('m-secret').value;
       const out = document.getElementById('m-cipher');
-      if (!v) { out.textContent = 'Wacht op invoer…'; return; }
+      if (!v) { out.textContent = mt('wait_in'); return; }
       if (!aesKey) aesKey = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt']);
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const enc = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, new TextEncoder().encode(v));
@@ -340,7 +334,10 @@
 
     const M_I18N = {
       nl: {
-        mode_priv:"Privé / Crypto", mode_biz:"Zakelijk", hero_on:"Schild staat AAN",
+        app_title:"AI-Schild Mobiel", page_title:"AI-Schild Mobiel — Privé & Zakelijk",
+        sub_priv:"Privé & Crypto bescherming", sub_biz:"Zakelijk profiel — gescheiden van privé",
+        st_active:"Actief", st_locked:"Op slot", st_offline:"Offline", door_ok:"OK", door_locked:"OP SLOT",
+        mode_priv:"Privé / Crypto", mode_biz:"Zakelijk", hero_on:"Schild staat AAN", hero_locked:"Aanval geblokkeerd — op slot",
         hero_desc:"Biometrie (FaceID / vingerafdruk) blijft 100% lokaal op deze telefoon via Passkeys.",
         kpi_stopped:"Aanvallen gestopt", kpi_doors:"Status deuren",
         priv_title:"Privé & Bitcoin Bescherming", btn_clip:"Controleer klembord (anti-kaper BTC/IBAN)",
@@ -351,14 +348,23 @@
         biz_idle:"Gekoppeld aan AI-Schild server (M365, Google, AWS, Nextcloud).",
         scan_title:"Scan bericht, link of prompt", scan_sub:"Controleert vóórdat je iets plakt in een AI-app, e-mail of browser (via de AI-Schild API).",
         btn_seed:"Test Seed Phrase", btn_inj:"Test Prompt Injection", scan_ph:"Plak hier verdachte tekst, IBAN, link of prompt...",
-        btn_check:"Controleer nu", wait_in:"Wacht op invoer…",
+        btn_check:"Controleer nu", wait_in:"Wacht op invoer…", lbl_action:"Actie", already_locked:"reeds op slot",
+        out_clip:"Klembord-controle OK (simulatie):\n• Geen verborgen tekenwissel in BTC/IBAN-adres.\n• Tip: controleer altijd de eerste 6 en laatste 6 tekens vóór verzending.",
+        out_phish:"GEBLOKKEERD — Verdachte phishing-link!\n\"wallet-support-verify[.]example\"\nReden: imiteert crypto-support + vraagt om herstelzin.",
+        out_passkey:"PASSKEY OK (lokaal geverifieerd)\nGezicht/vingerafdruk verzonden: 0 bytes\nHandtekening: {sig}...",
+        out_mpush:"Push-aanval onderschept!\nStatus: {st}\nNumber Match getal: {num}",
+        out_panic:"NOODKNOP GEACTIVEERD!\nTrace: {id}\nAlle gekoppelde cloud-sessies gemarkeerd voor bevriezing.",
+        out_cable:"Oplaadkabel geblokkeerd!\n{msg}",
         vault_title:"Lokale Versleuteling (Menskant)", vault_sub:"Alles wat je hier typt wordt lokaal op je telefoon versleuteld met AES-256-GCM. Externe AI-modellen kunnen het niet lezen.",
         vault_ph:"Typ gevoelige notitie of wachtwoord...", guide_title:"Eerlijke mobiele richtlijn",
         guide_sub:"• Bewaar Bitcoin seed phrases altijd offline op papier/metaal. • Voor systeem-brede VPN/DNS-filtering en USB-blokkering op OS-niveau is de native iOS/Android-app de vervolgstap.",
         nav_shield:"Schild", nav_scan:"Scanner", nav_crypto:"Crypto"
       },
       en: {
-        mode_priv:"Private / Crypto", mode_biz:"Business", hero_on:"Shield is ON",
+        app_title:"AI-Schild Mobile", page_title:"AI-Schild Mobile — Private & Business",
+        sub_priv:"Private & Crypto protection", sub_biz:"Business profile — separated from private",
+        st_active:"Active", st_locked:"Locked", st_offline:"Offline", door_ok:"OK", door_locked:"LOCKED",
+        mode_priv:"Private / Crypto", mode_biz:"Business", hero_on:"Shield is ON", hero_locked:"Attack blocked — locked",
         hero_desc:"Biometrics (FaceID / fingerprint) stay 100% local on this phone via Passkeys.",
         kpi_stopped:"Attacks stopped", kpi_doors:"Door status",
         priv_title:"Private & Bitcoin Protection", btn_clip:"Check clipboard (anti-hijack BTC/IBAN)",
@@ -369,14 +375,23 @@
         biz_idle:"Connected to AI-Schild server (M365, Google, AWS, Nextcloud).",
         scan_title:"Scan message, link or prompt", scan_sub:"Checks before you paste into an AI app, email or browser (via the AI-Schild API).",
         btn_seed:"Test Seed Phrase", btn_inj:"Test Prompt Injection", scan_ph:"Paste suspicious text, IBAN, link or prompt...",
-        btn_check:"Check now", wait_in:"Waiting for input…",
+        btn_check:"Check now", wait_in:"Waiting for input…", lbl_action:"Action", already_locked:"already locked",
+        out_clip:"Clipboard check OK (simulation):\n• No hidden character swap in BTC/IBAN address.\n• Tip: always verify the first 6 and last 6 characters before sending.",
+        out_phish:"BLOCKED — Suspicious phishing link!\n\"wallet-support-verify[.]example\"\nReason: impersonates crypto support + asks for recovery phrase.",
+        out_passkey:"PASSKEY OK (verified locally)\nFace/fingerprint sent: 0 bytes\nSignature: {sig}...",
+        out_mpush:"Push attack intercepted!\nStatus: {st}\nNumber Match code: {num}",
+        out_panic:"PANIC BUTTON ACTIVATED!\nTrace: {id}\nAll linked cloud sessions flagged for freezing.",
+        out_cable:"Charging cable blocked!\n{msg}",
         vault_title:"Local Encryption (Human-Side)", vault_sub:"Everything you type here is encrypted locally on your phone with AES-256-GCM. External AI models cannot read it.",
         vault_ph:"Type a sensitive note or password...", guide_title:"Honest mobile guideline",
         guide_sub:"• Always keep Bitcoin seed phrases offline on paper/metal. • For system-wide VPN/DNS filtering and OS-level USB blocking, use the native iOS/Android app.",
         nav_shield:"Shield", nav_scan:"Scanner", nav_crypto:"Crypto"
       },
       es: {
-        mode_priv:"Privado / Cripto", mode_biz:"Empresa", hero_on:"Escudo ACTIVO",
+        app_title:"AI-Schild Móvil", page_title:"AI-Schild Móvil — Privado y Empresa",
+        sub_priv:"Protección Privada y Cripto", sub_biz:"Perfil empresarial — separado de privado",
+        st_active:"Activo", st_locked:"Bloqueado", st_offline:"Sin conexión", door_ok:"OK", door_locked:"BLOQUEADO",
+        mode_priv:"Privado / Cripto", mode_biz:"Empresa", hero_on:"Escudo ACTIVO", hero_locked:"Ataque bloqueado — cerrado",
         hero_desc:"La biometría (FaceID / huella) permanece 100% local en este teléfono mediante Passkeys.",
         kpi_stopped:"Ataques detenidos", kpi_doors:"Estado puertas",
         priv_title:"Protección Privada y Bitcoin", btn_clip:"Comprobar portapapeles (anti-secuestro BTC/IBAN)",
@@ -387,14 +402,23 @@
         biz_idle:"Conectado al servidor AI-Schild (M365, Google, AWS, Nextcloud).",
         scan_title:"Escanear mensaje, enlace o prompt", scan_sub:"Verifica antes de pegar en una app de IA, correo o navegador.",
         btn_seed:"Probar Seed Phrase", btn_inj:"Probar Inyección", scan_ph:"Pega texto sospechoso, IBAN, enlace o prompt...",
-        btn_check:"Comprobar ahora", wait_in:"Esperando entrada…",
+        btn_check:"Comprobar ahora", wait_in:"Esperando entrada…", lbl_action:"Acción", already_locked:"ya bloqueado",
+        out_clip:"Portapapeles OK (simulación):\n• Sin sustitución oculta en dirección BTC/IBAN.\n• Consejo: verifica siempre los primeros 6 y últimos 6 caracteres.",
+        out_phish:"BLOQUEADO — ¡Enlace phishing sospechoso!\n\"wallet-support-verify[.]example\"\nMotivo: imita soporte cripto + pide frase de recuperación.",
+        out_passkey:"PASSKEY OK (verificado localmente)\nRostro/huella enviados: 0 bytes\nFirma: {sig}...",
+        out_mpush:"¡Ataque Push interceptado!\nEstado: {st}\nCódigo Number Match: {num}",
+        out_panic:"¡BOTÓN DE EMERGENCIA ACTIVADO!\nTrace: {id}\nSesiones cloud vinculadas marcadas para congelación.",
+        out_cable:"¡Cable de carga bloqueado!\n{msg}",
         vault_title:"Cifrado Local (Lado Humano)", vault_sub:"Todo lo que escribes se cifra localmente con AES-256-GCM. Los modelos de IA externos no pueden leerlo.",
         vault_ph:"Escribe una nota sensible o contraseña...", guide_title:"Guía móvil honesta",
         guide_sub:"• Guarda tus seed phrases de Bitcoin siempre offline en papel/metal. • Para filtrado VPN/DNS y bloqueo USB a nivel SO, usa la app nativa iOS/Android.",
         nav_shield:"Escudo", nav_scan:"Escáner", nav_crypto:"Cripto"
       },
       de: {
-        mode_priv:"Privat / Krypto", mode_biz:"Geschäftlich", hero_on:"Schild ist AN",
+        app_title:"AI-Schild Mobil", page_title:"AI-Schild Mobil — Privat & Geschäftlich",
+        sub_priv:"Privat- & Krypto-Schutz", sub_biz:"Geschäftsprofil — getrennt von privat",
+        st_active:"Aktiv", st_locked:"Gesperrt", st_offline:"Offline", door_ok:"OK", door_locked:"GESPERRT",
+        mode_priv:"Privat / Krypto", mode_biz:"Geschäftlich", hero_on:"Schild ist AN", hero_locked:"Angriff blockiert — gesperrt",
         hero_desc:"Biometrie (FaceID / Fingerabdruck) bleibt über Passkeys 100% lokal auf diesem Smartphone.",
         kpi_stopped:"Angriffe gestoppt", kpi_doors:"Türstatus",
         priv_title:"Privat- & Bitcoin-Schutz", btn_clip:"Zwischenablage prüfen (Anti-Hijack BTC/IBAN)",
@@ -405,17 +429,28 @@
         biz_idle:"Mit AI-Schild-Server verbunden (M365, Google, AWS, Nextcloud).",
         scan_title:"Nachricht, Link oder Prompt scannen", scan_sub:"Prüft vor dem Einfügen in KI-Apps, E-Mails oder Browser.",
         btn_seed:"Seed Phrase testen", btn_inj:"Prompt-Injection testen", scan_ph:"Verdächtigen Text, IBAN, Link oder Prompt einfügen...",
-        btn_check:"Jetzt prüfen", wait_in:"Warte auf Eingabe…",
+        btn_check:"Jetzt prüfen", wait_in:"Warte auf Eingabe…", lbl_action:"Aktion", already_locked:"bereits gesperrt",
+        out_clip:"Zwischenablage OK (Simulation):\n• Keine versteckte Zeichenänderung in BTC/IBAN.\n• Tipp: prüfe immer die ersten 6 und letzten 6 Zeichen.",
+        out_phish:"BLOCKIERT — Verdächtiger Phishing-Link!\n\"wallet-support-verify[.]example\"\nGrund: imitiert Krypto-Support + fragt nach Seed Phrase.",
+        out_passkey:"PASSKEY OK (lokal geprüft)\nGesicht/Fingerabdruck gesendet: 0 Bytes\nSignatur: {sig}...",
+        out_mpush:"Push-Angriff abgefangen!\nStatus: {st}\nNumber-Match-Zahl: {num}",
+        out_panic:"NOTKNOPF AKTIVIERT!\nTrace: {id}\nVerbundene Cloud-Sitzungen zum Einfrieren markiert.",
+        out_cable:"Ladekabel blockiert!\n{msg}",
         vault_title:"Lokale Verschlüsselung (Mensch-Seite)", vault_sub:"Alle Eingaben werden lokal mit AES-256-GCM verschlüsselt. Externe KI-Modelle können sie nicht lesen.",
         vault_ph:"Vertrauliche Notiz oder Passwort eingeben...", guide_title:"Ehrliche Mobil-Richtlinie",
         guide_sub:"• Bitcoin-Seed-Phrases immer offline auf Papier/Metall aufbewahren. • Für systemweite VPN/DNS-Filterung und USB-Sperre auf OS-Ebene die native iOS/Android-App nutzen.",
         nav_shield:"Schild", nav_scan:"Scanner", nav_crypto:"Krypto"
       }
     };
+    const mUrlLang = new URLSearchParams(location.search).get('lang');
+    let curMobileLang = (mUrlLang && M_I18N[mUrlLang]) ? mUrlLang : (localStorage.getItem('ai_schild_lang') || 'nl');
+    function mt(k) { return (M_I18N[curMobileLang] && M_I18N[curMobileLang][k]) || M_I18N.nl[k] || k; }
     function setMobileLang(lang) {
       if (!M_I18N[lang]) lang = 'nl';
+      curMobileLang = lang;
       localStorage.setItem('ai_schild_lang', lang);
       document.documentElement.lang = lang;
+      document.title = mt('page_title');
       const sel = document.getElementById('m-lang-select');
       if (sel) sel.value = lang;
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -426,9 +461,10 @@
         const k = el.getAttribute('data-i18n-ph');
         if (M_I18N[lang][k]) el.setAttribute('placeholder', M_I18N[lang][k]);
       });
+      document.getElementById('profile-subtitle').textContent = mt(currentMode === 'prive' ? 'sub_priv' : 'sub_biz');
+      syncStatus();
     }
-    setMobileLang(localStorage.getItem('ai_schild_lang') || 'nl');
-    syncStatus();
+    setMobileLang(curMobileLang);
   </script>
 </body>
 </html>

@@ -18,7 +18,11 @@ Proxy defensivo de código abierto (**firewall IA y engaño silencioso**) para p
 
 | Panel en vivo (Ataque y Puerta Bloqueada) | Guardia de Agentes (Skydive / Freefall) | App Móvil (Privado / Cripto y Empresa) |
 | :---: | :---: | :---: |
-| ![Dashboard](docs/assets/screenshot-dashboard.png) | ![Agent Guard](docs/assets/screenshot-agent-guard.png) | <img src="docs/assets/screenshot-mobile.png" width="220" alt="PWA Móvil" /> |
+| ![Dashboard ES](docs/assets/screenshot-dashboard-es.png) | ![Agent Guard](docs/assets/screenshot-agent-guard.png) | <img src="docs/assets/screenshot-mobile-es.png" width="220" alt="PWA Móvil ES" /> |
+
+### Interfaz multilingüe (🇳🇱 NL · 🇬🇧 EN · 🇪🇸 ES · 🇩🇪 DE)
+
+![AI-Schild interfaz multilingüe en neerlandés, inglés, español y alemán](docs/assets/screenshot-multilingual.png)
 
 ---
 

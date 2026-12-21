@@ -1,8 +1,22 @@
 # AI-Schild
 
+![AI-Schild Hero Banner](docs/assets/ai-schild-banner.jpg)
+
 Open-source defensieve **AI firewall & stille misleiding (*deception*)** om bedrijven (MKB & Enterprise) én particulieren (o.a. crypto/Bitcoin-bezitters) te beschermen tegen autonome AI-aanvallers, datalekken, push-bombing, kwaadaardige browser-/desktop-agents en fysieke aanvallen.
 
 > **Doel:** Maak het aanvallers en malafide AI-modellen zo moeilijk mogelijk — blokkeer wat gevaarlijk is, misleid autonome scanners zonder ze feedback te geven (*Chicane-stijl*), houd menselijke invoer en biometrie versleuteld aan de menskant, en houd interne AI en computer-use agents strak in het gareel.
+
+---
+
+## Trailer
+
+![AI-Schild v1.0.0 Trailer](docs/assets/ai-schild-trailer.gif)
+
+## Screenshots
+
+| Live Dashboard (Aanvalsgolf & Deur op Slot) | Computer-Use Agent Guard (Skydive / Freefall) | Mobiele App (Privé / Crypto & Zakelijk) |
+| :---: | :---: | :---: |
+| ![Dashboard](docs/assets/screenshot-dashboard.png) | ![Agent Guard](docs/assets/screenshot-agent-guard.png) | <img src="docs/assets/screenshot-mobile.png" width="220" alt="Mobiele PWA" /> |
 
 ---
 

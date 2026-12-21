@@ -49,6 +49,17 @@ Open-source defensieve **AI firewall & stille misleiding (*deception*)** om bedr
 
 ---
 
+## Versie 1.0.0 — Mac, Windows, Linux & Web
+
+Elke release (`v1.0.0`) wordt automatisch gebouwd via GitHub Actions (`.github/workflows/release-v1.yml`) na het slagen van alle **21 security-tests**:
+
+| Platform | Bestand in GitHub Releases | Snelstart-script |
+| :--- | :--- | :--- |
+| **macOS** | `AI-Schild-macOS.zip` | `scripts/start_mac.command` |
+| **Windows (x64)** | `AI-Schild-Windows-x64.zip` | `scripts/start_windows.bat` |
+| **Linux (x86_64)** | `AI-Schild-Linux-x86_64.tar.gz` | `scripts/start_linux.sh` |
+| **Web / Docker / Mobiele PWA** | `AI-Schild-Web-Docker.zip` | `docker build -t ai-schild .` |
+
 ## Snel starten (lokaal)
 
 ```bash

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import secrets
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -31,7 +32,7 @@ from app.engine import (
 MAX_BODY_BYTES = 32 * 1024
 ADMIN_TOKEN = os.environ.get("SHIELD_ADMIN_TOKEN") or secrets.token_urlsafe(24)
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
 STATIC_DIR = BASE_DIR / "static"
 
 shield = AIShieldEngine()

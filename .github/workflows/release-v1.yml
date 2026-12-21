@@ -1,0 +1,123 @@
+name: Release AI-Schild (Mac, Windows, Linux & Web)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-web-package:
+    name: Security Tests & Web/Docker Package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run 21 security & attack tests
+        run: python3 -m pytest -v
+
+      - name: Package Web / Docker release
+        run: |
+          zip -r AI-Schild-Web-Docker.zip \
+            app static mobile-native scripts tests \
+            Dockerfile requirements.txt desktop_launcher.py README.md LICENSE
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AI-Schild-Web-Docker
+          path: AI-Schild-Web-Docker.zip
+
+  build-desktop:
+    name: Build Desktop (${{ matrix.label }})
+    needs: test-and-web-package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: Linux-x86_64
+            sep: ":"
+            archive: AI-Schild-Linux-x86_64.tar.gz
+          - os: macos-latest
+            label: macOS
+            sep: ":"
+            archive: AI-Schild-macOS.zip
+          - os: windows-latest
+            label: Windows-x64
+            sep: ";"
+            archive: AI-Schild-Windows-x64.zip
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies + PyInstaller
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Build standalone AI-Schild binary
+        run: |
+          pyinstaller --onefile --clean \
+            --name AI-Schild \
+            --add-data "static${{ matrix.sep }}static" \
+            desktop_launcher.py
+
+      - name: Package Linux archive
+        if: runner.os == 'Linux'
+        run: tar -czf ${{ matrix.archive }} -C dist AI-Schild
+
+      - name: Package macOS archive
+        if: runner.os == 'macOS'
+        run: ditto -c -k --sequesterRsrc --keepParent dist/AI-Schild ${{ matrix.archive }}
+
+      - name: Package Windows archive
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path dist\AI-Schild.exe -DestinationPath ${{ matrix.archive }} -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.label }}
+          path: ${{ matrix.archive }}
+
+  publish-release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test-and-web-package, build-desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create GitHub Release with platform downloads
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "AI-Schild ${{ github.ref_name }} (Mac, Windows, Linux & Web)"
+          body: |
+            ## AI-Schild ${{ github.ref_name }}
+            Open-source defensieve AI firewall & stille misleiding (Chicane-stijl).
+
+            ### Downloads per platform
+            - **macOS:** `AI-Schild-macOS.zip`
+            - **Windows (x64):** `AI-Schild-Windows-x64.zip`
+            - **Linux (x86_64):** `AI-Schild-Linux-x86_64.tar.gz`
+            - **Web / Docker / Mobiele PWA:** `AI-Schild-Web-Docker.zip`
+
+            *Alle 21 geautomatiseerde aanvals- en beveiligingstests zijn vooraf geslaagd.*
+          files: release-assets/*
+          generate_release_notes: true

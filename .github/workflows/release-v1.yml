@@ -53,7 +53,7 @@ jobs:
     name: Build Desktop (macOS .dmg & .zip)
     if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.macos_only) || needs.test-and-web-package.result == 'success') }}
     needs: test-and-web-package
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
